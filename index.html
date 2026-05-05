@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 学习助手 Demo</title>
+  <meta name="description" content="一个面向编程初学者的 AI Agent 学习助手静态演示项目" />
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --card: #ffffff;
+      --text: #171717;
+      --muted: #6b6258;
+      --line: #ded4c7;
+      --accent: #111111;
+      --soft: #efe7dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #fff8ed 0, var(--bg) 36%, #eee5d8 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header, main, footer { max-width: 980px; margin: 0 auto; padding: 24px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { font-weight: 800; letter-spacing: .03em; }
+    .pill { border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.55); }
+    .hero { padding: 60px 24px 32px; }
+    h1 { font-size: clamp(32px, 6vw, 58px); line-height: 1.05; margin: 20px 0; letter-spacing: -.04em; }
+    h2 { font-size: 24px; margin-top: 0; }
+    p { color: var(--muted); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    button, .button {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button.secondary { background: transparent; color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0; }
+    .card {
+      background: rgba(255,255,255,.78);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 12px 40px rgba(47, 38, 28, .07);
+      backdrop-filter: blur(12px);
+    }
+    .demo { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+    label { display: block; font-weight: 700; margin-bottom: 10px; }
+    textarea {
+      width: 100%; min-height: 150px; resize: vertical;
+      border: 1px solid var(--line); border-radius: 16px; padding: 14px;
+      font: inherit; background: #fffaf4;
+    }
+    .output { min-height: 260px; background: #fffaf4; border: 1px dashed #b9ab9a; border-radius: 18px; padding: 16px; }
+    .tag { display: inline-block; background: var(--soft); padding: 5px 10px; border-radius: 999px; margin: 4px 4px 4px 0; font-size: 13px; }
+    ul { padding-left: 20px; color: var(--muted); }
+    code { background: var(--soft); padding: 2px 6px; border-radius: 6px; }
+    footer { color: var(--muted); font-size: 14px; }
+    @media (max-width: 760px) { .grid, .demo { grid-template-columns: 1fr; } .hero { padding-top: 36px; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">AI Study Agent Demo</div>
+    <div class="pill">OpenClaw / GPT / MiMo 额度申请练习项目</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">面向编程初学者</span>
+      <h1>用 AI Agent 帮新手拆解学习任务</h1>
+      <p>
+        这是一个静态演示项目，用来展示我如何使用 AI 编程工具学习项目开发。
+        用户输入学习主题后，页面会模拟生成学习路线、练习任务和复盘建议。
+      </p>
+      <div class="actions">
+        <a class="button" href="#demo">查看 Demo</a>
+        <a class="button secondary" href="#plan">项目说明</a>
+      </div>
+    </section>
+
+    <section class="grid" id="plan">
+      <article class="card">
+        <h2>项目目标</h2>
+        <p>帮助新手把模糊的学习目标拆成可执行的小任务，降低学习 AI 和编程的门槛。</p>
+      </article>
+      <article class="card">
+        <h2>Agent 流程</h2>
+        <p>模拟需求理解、任务拆解、学习计划生成、练习安排和结果复盘。</p>
+      </article>
+      <article class="card">
+        <h2>后续计划</h2>
+        <p>拿到额度后接入真实模型接口，对比不同模型在任务规划和代码生成中的表现。</p>
+      </article>
+    </section>
+
+    <section class="card demo" id="demo">
+      <div>
+        <h2>交互 Demo</h2>
+        <label for="topic">输入你想学习的内容</label>
+        <textarea id="topic">我想学习如何用 HTML、CSS 和 JavaScript 做一个个人网页</textarea>
+        <div class="actions">
+          <button onclick="generatePlan()">生成学习计划</button>
+        </div>
+        <p>说明：当前版本是静态演示，不会上传数据，也不会调用真实 API。</p>
+      </div>
+      <div class="output" id="output"></div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>适合截图的位置</h2>
+        <ul>
+          <li>项目首页</li>
+          <li>交互 Demo 生成结果</li>
+          <li>GitHub 仓库 README</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>可用于申请说明</h2>
+        <p>我正在学习使用 OpenClaw、GPT 系列模型和 Agent 工作流，完成小型 Demo 开发。</p>
+      </article>
+      <article class="card">
+        <h2>技术栈</h2>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">GitHub Pages</span>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 AI Study Agent Demo. This is a beginner-friendly static demo for AI Agent learning practice.</p>
+  </footer>
+
+  <script>
+    function generatePlan() {
+      const topic = document.getElementById('topic').value.trim() || 'AI 编程学习';
+      const output = document.getElementById('output');
+      output.innerHTML = `
+        <h2>AI Agent 模拟输出</h2>
+        <p><strong>学习主题：</strong>${escapeHtml(topic)}</p>
+        <p><strong>学习路线：</strong></p>
+        <ul>
+          <li>第 1 步：让 AI 解释这个主题的核心概念。</li>
+          <li>第 2 步：让 AI 拆分 3 个可完成的小练习。</li>
+          <li>第 3 步：根据 AI 建议完成第一个 Demo。</li>
+          <li>第 4 步：使用 Agent 辅助检查代码、修复问题并整理 README。</li>
+        </ul>
+        <p><strong>练习建议：</strong>每天完成一个小功能，并记录 AI 给出的修改建议。</p>
+      `;
+    }
+    function escapeHtml(str) {
+      return str.replace(/[&<>'"]/g, tag => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[tag]));
+    }
+    generatePlan();
+  </script>
+</body>
+</html>
